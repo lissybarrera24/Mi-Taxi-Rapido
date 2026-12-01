@@ -82,7 +82,7 @@ export class LoginPage {
             await this.authService.saveSession(response);
             this.clientProfile.startDemoSession(response.email);
             void this.showToast('¡Bienvenido! Sesión iniciada correctamente.', 'success');
-            await this.router.navigateByUrl('/profile', { replaceUrl: true });
+            this.isLoading = false; await new Promise(resolve => setTimeout(resolve, 600)); await this.router.navigateByUrl('/profile', { replaceUrl: true });
           } catch {
             void this.showToast('No se pudo guardar la sesión en el dispositivo.', 'danger');
           }

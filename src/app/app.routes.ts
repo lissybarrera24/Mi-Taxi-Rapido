@@ -22,11 +22,13 @@ export const routes: Routes = [
   },
   {
     path: 'home',
+    canActivate: [sessionActiveGuard],
     loadComponent: () => import('./home/home.page').then(p => p.HomePage),
   },
   {
     path: 'transactions',
+    canActivate: [sessionActiveGuard],
     loadComponent: () => import('./transactions/pages/transactions/transactions.page').then(p => p.TransactionsPage),
   },
-  { path: '**', redirectTo: 'login' },
+  { path: '**', redirectTo: 'login' }
 ];

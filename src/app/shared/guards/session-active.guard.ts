@@ -1,10 +1,10 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { ClientProfileService } from '../../application/services/client-profile.service';
+import { AuthService } from '../../application/services/auth.service';
 
-/** Protege la pantalla de perfil durante la sesión de demostración. */
-export const sessionActiveGuard: CanActivateFn = () => {
-  const session = inject(ClientProfileService);
+/** Solo deja pasar si hay un token guardado en el dispositivo. */
+export const sessionActiveGuard: CanActivateFn = async () => {
+  const authService = inject(AuthService);
   const router = inject(Router);
-  return session.isAuthenticated ? true : router.createUrlTree(['/login']);
+  return (await authService.isLoggedIn()) ? true : router.createUrlTree(['/login']);
 };

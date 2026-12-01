@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { IonButton, IonContent, IonIcon, IonLoading, IonToast } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { callOutline, cardOutline, logOutOutline, mailOutline, personOutline, shieldCheckmarkOutline } from 'ionicons/icons';
+import { AuthService } from '../../../application/services/auth.service';
 import { ClientProfileService } from '../../../application/services/client-profile.service';
 
 @Component({
@@ -18,6 +19,7 @@ export class ProfilePage implements OnDestroy {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly profileService = inject(ClientProfileService);
+  private readonly authService = inject(AuthService);
   private pendingTimer: ReturnType<typeof setTimeout> | null = null;
   private pendingSuccess = false;
 
@@ -94,10 +96,11 @@ export class ProfilePage implements OnDestroy {
     this.toastOpen = false;
   }
 
-  logout(): void {
+  async logout(): Promise<void> {
     if (this.isLoading) return;
     this.profileService.closeSession();
-    void this.router.navigateByUrl('/login', { replaceUrl: true });
+    await this.authService.logout();
+    await this.router.navigateByUrl('/login', { replaceUrl: true });
   }
 
   private showToast(message: string, color: 'success' | 'danger'): void {

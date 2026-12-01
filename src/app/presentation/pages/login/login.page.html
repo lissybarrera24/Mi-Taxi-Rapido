@@ -66,14 +66,12 @@
               aria-label="Ingresar: corregir campos inválidos"></button>
           </div>
         </form>
-        <p class="register-link">¿No tienes cuenta? <a routerLink="/register">Crear cuenta</a></p>
-        <p class="demo-disclaimer">Demostración académica: acceso simulado, sin servidor.</p>
+        <p class="register-link">¿No tienes cuenta? <a routerLink="/register">Regístrate ahora</a></p>
       </div>
     </section>
   </main>
 </ion-content>
 
-<ion-loading [isOpen]="isLoading" message="Validando credenciales..."
-  [backdropDismiss]="false" (didDismiss)="onLoadingDismissed()"></ion-loading>
-<ion-toast [isOpen]="toastOpen" [message]="toastMessage" [color]="toastColor"
-  position="bottom" [duration]="1800" (didDismiss)="onToastDismissed()"></ion-toast>
+<ion-loading [isOpen]="isLoading" message="Validando credenciales..." [backdropDismiss]="false"></ion-loading>
+
++

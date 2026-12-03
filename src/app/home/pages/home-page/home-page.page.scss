@@ -1,0 +1,29 @@
+ion-content { --background: #fff; }
+.hero { background: linear-gradient(180deg, #3a14a8, #2a0f7c); padding: calc(var(--ion-safe-area-top, 0px) + 20px) 16px 28px; }
+.hero-inner, .transactions { max-width: 560px; margin: 0 auto; }
+.greeting { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.greeting h1 { margin: 0; color: #fff; font-size: 17px; font-weight: 700; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: #f6e3c4; color: #6b3fd1; display: grid; place-items: center; font-size: 24px; }
+.balance-card { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .12); border-radius: 22px; padding: 18px 14px 14px; text-align: center; }
+.label { margin: 0; color: #cdbdff; font-size: 14px; }
+.amount { margin: 4px 0 16px; color: #fff; font-size: 44px; font-weight: 800; letter-spacing: -.5px; }
+.amount small { font-size: 22px; font-weight: 600; color: #d8ccff; }
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); }
+.actions button { background: none; border: 0; color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; display: grid; justify-items: center; gap: 6px; cursor: pointer; }
+.actions button + button { border-left: 1px solid rgba(255, 255, 255, .25); }
+.actions ion-icon { font-size: 22px; }
+.transactions { padding: 22px 16px 24px; }
+.transactions h2 { margin: 0 0 12px; text-align: center; color: #1b1530; font-size: 17px; font-weight: 700; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eceaf3; }
+.tile { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; font-weight: 800; }
+.walmart { background: #0071ce; color: #ffc220; }
+.netflix { background: #111; color: #e50914; }
+.deposit { background: #e9e3ff; color: #5b32ca; }
+.info { flex: 1; display: grid; gap: 2px; }
+.info strong { color: #1b1530; font-size: 16px; }
+.info span { color: #8a8798; font-size: 13px; }
+.value { font-weight: 600; font-size: 15px; }
+.value.out { color: #e5484d; }
+.value.in { color: #1f9d55; }
+.go { color: #9a97a8; font-size: 16px; }

@@ -11,8 +11,8 @@ import { ClientProfileService } from '../../../application/services/client-profi
 @Component({
   selector: 'app-profile',
   standalone: true,
-  templateUrl: './profile.page.html',
-  styleUrls: ['./profile.page.scss'],
+  templateUrl: './profile-page.page.html',
+  styleUrls: ['./profile-page.page.scss'],
   imports: [NgIf, ReactiveFormsModule, IonButton, IonContent, IonIcon, IonLoading, IonToast],
 })
 export class ProfilePage implements OnDestroy {

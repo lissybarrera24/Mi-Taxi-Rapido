@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="greeting">
+        <span class="avatar"><ion-icon name="person" aria-hidden="true"></ion-icon></span>
+        <h1>Hola {{ userName }}!</h1>
+      </div>
+
+      <div class="balance-card">
+        <p class="label">Tu saldo</p>
+        <p class="amount">HNL {{ balanceInteger }}<small>{{ balanceDecimals }}</small></p>
+        <div class="actions">
+          <button type="button"><ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon>Recargá</button>
+          <button type="button"><ion-icon name="arrow-down-outline" aria-hidden="true"></ion-icon>Retirá</button>
+          <button type="button"><ion-icon name="swap-horizontal-outline" aria-hidden="true"></ion-icon>Transferí</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="transactions">
+    <h2>Transacciones</h2>
+    <ul>
+      @for (tx of transactions; track tx.id) {
+        <li>
+          @switch (tx.icon) {
+            @case ('walmart') { <span class="tile walmart" aria-hidden="true">✱</span> }
+            @case ('netflix') { <span class="tile netflix" aria-hidden="true">N</span> }
+            @default { <span class="tile deposit" aria-hidden="true"><ion-icon name="arrow-up-outline"></ion-icon></span> }
+          }
+          <div class="info">
+            <strong>{{ tx.title }}</strong>
+            <span>{{ tx.date }}</span>
+          </div>
+          <span class="value" [class.out]="tx.amount < 0" [class.in]="tx.amount > 0">{{ formatAmount(tx.amount) }}</span>
+          <ion-icon name="chevron-forward-outline" class="go" aria-hidden="true"></ion-icon>
+        </li>
+      }
+    </ul>
+  </section>
+</ion-content>

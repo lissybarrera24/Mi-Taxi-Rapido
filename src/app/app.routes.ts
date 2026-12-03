@@ -1,16 +1,11 @@
 import type { Routes } from '@angular/router';
-import { sessionActiveGuard } from './shared/guards/session-active.guard';
+import { authGuard } from './shared/guards/auth.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '', redirectTo: 'tabs/home', pathMatch: 'full' },
   {
     path: 'login',
     loadComponent: () => import('./presentation/pages/login/login.page').then(p => p.LoginPage),
-  },
-  {
-    path: 'profile',
-    canActivate: [sessionActiveGuard],
-    loadComponent: () => import('./presentation/pages/profile/profile.page').then(p => p.ProfilePage),
   },
   {
     path: 'register',
@@ -21,14 +16,14 @@ export const routes: Routes = [
     loadComponent: () => import('./presentation/pages/verify-email/verify-email.page').then(p => p.VerifyEmailPage),
   },
   {
-    path: 'home',
-    canActivate: [sessionActiveGuard],
-    loadComponent: () => import('./home/home.page').then(p => p.HomePage),
+    path: 'tabs',
+    canActivate: [authGuard],
+    loadChildren: () => import('./tabs/tabs.routes').then(m => m.routes),
   },
   {
     path: 'transactions',
-    canActivate: [sessionActiveGuard],
+    canActivate: [authGuard],
     loadComponent: () => import('./transactions/pages/transactions/transactions.page').then(p => p.TransactionsPage),
   },
-  { path: '**', redirectTo: 'login' }
+  { path: '**', redirectTo: 'tabs/home' },
 ];

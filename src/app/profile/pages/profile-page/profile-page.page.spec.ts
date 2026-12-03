@@ -2,7 +2,7 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideIonicAngular } from '@ionic/angular';
-import { ProfilePage } from './profile.page';
+import { ProfilePage } from './profile-page.page';
 
 describe('ProfilePage', () => {
   let fixture: ComponentFixture<ProfilePage>;

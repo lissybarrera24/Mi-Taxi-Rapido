@@ -55,13 +55,13 @@ export class ProfilePage implements OnDestroy {
 
   get nameError(): string {
     return this.nameControl.hasError('required') || this.nameControl.hasError('pattern')
-      ? 'Ingrese su nombre completo.' : 'M├¡nimo 3 caracteres.';
+      ? 'Ingrese su nombre completo.' : 'Mínimo 3 caracteres.';
   }
-  get identityError(): string { return 'La identidad debe tener 13 d├¡gitos.'; }
-  get phoneError(): string { return 'El tel├®fono debe tener 8 d├¡gitos.'; }
+  get identityError(): string { return 'La identidad debe tener 13 dígitos.'; }
+  get phoneError(): string { return 'El teléfono debe tener 8 dígitos.'; }
   get emailError(): string {
     return this.emailControl.hasError('required')
-      ? 'El correo electr├│nico es obligatorio.' : 'Correo inv├ílido.';
+      ? 'El correo electrónico es obligatorio.' : 'Correo inválido.';
   }
 
   notifyInvalid(): void {

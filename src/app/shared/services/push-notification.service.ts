@@ -1,13 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
-import { ToastController } from '@ionic/angular';
+import { LocalNotifications } from '@capacitor/local-notifications';
 import { UserService } from './user-service';
 
 @Injectable({ providedIn: 'root' })
 export class PushNotificationService {
   private userService = inject(UserService);
-  private toastCtrl = inject(ToastController);
 
   async init() {
     if (!Capacitor.isNativePlatform()) return;
@@ -15,9 +14,14 @@ export class PushNotificationService {
     let perm = await PushNotifications.checkPermissions();
     if (perm.receive === 'prompt') {
       perm = await PushNotifications.requestPermissions();
-   perm = await PushNotifications.requestPermissions();
     }
     if (perm.receive !== 'granted') return;
+
+    try {
+      await LocalNotifications.requestPermissions();
+    } catch (e) {
+      console.error('Permiso de notificaciones locales', e);
+    }
 
     await PushNotifications.removeAllListeners();
 
@@ -33,13 +37,21 @@ export class PushNotificationService {
       console.error('Error de registro push', err)
     );
 
+    // App abierta: Android no la muestra solo, así que la publicamos en la barra de notificaciones
     await PushNotifications.addListener('pushNotificationReceived', async n => {
-      const toast = await this.toastCtrl.create({
-        message: `${n.title ?? ''} ${n.body ?? ''}`,
-        duration: 3000,
-        position: 'top',
-      });
-      await toast.present();
+      try {
+        await LocalNotifications.schedule({
+          notifications: [
+            {
+              id: Date.now() % 2147483647,
+              title: n.title ?? 'Notificación',
+              body: n.body ?? '',
+            },
+          ],
+        });
+      } catch (e) {
+        console.error('No se pudo mostrar la notificación', e);
+      }
     });
 
     await PushNotifications.register();

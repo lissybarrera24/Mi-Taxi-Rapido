@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { IonContent, IonIcon, ToastController } from '@ionic/angular';
+import { IonContent, IonIcon, LoadingController, ToastController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { arrowDownOutline, arrowUpOutline, chevronForwardOutline, person, swapHorizontalOutline } from 'ionicons/icons';
 import { UserService } from '../../../shared/services/user-service';
@@ -20,6 +20,7 @@ export class HomePage {
   private readonly accountService = inject(AccountService);
   private readonly pushService = inject(PushNotificationService);
   private readonly toastCtrl = inject(ToastController);
+  private readonly loadingCtrl = inject(LoadingController);
   private readonly money = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   readonly userName = signal('');
@@ -35,6 +36,9 @@ export class HomePage {
   }
 
   ionViewWillEnter() {
+    // Cierra el aviso "Validando credenciales..." si quedó abierto después del login
+    this.loadingCtrl.getTop().then(l => l?.dismiss()).catch(() => {});
+
     this.userService.getMe().subscribe({
       next: user => this.userName.set(user.name),
       error: () => this.showToast('No se pudo cargar el usuario'),

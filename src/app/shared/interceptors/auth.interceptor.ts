@@ -11,7 +11,7 @@ const PUBLIC_URLS = [
 ];
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  if (PUBLIC_URLS.some(url => req.url.includes(url))) {
+  if (!req.url.includes('ceutec-wallet-api') || PUBLIC_URLS.some(url => req.url.includes(url))) {
     return next(req);
   }
 

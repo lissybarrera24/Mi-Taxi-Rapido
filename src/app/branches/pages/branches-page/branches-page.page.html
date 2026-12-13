@@ -1,12 +1,47 @@
-<ion-header class="ion-no-border">
+<ion-header>
   <ion-toolbar>
     <ion-title>Sucursales</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <main class="branches-shell">
-    <h1>Nuestras sucursales</h1>
-    <p>Muy pronto podrás consultar aquí las sucursales de Tap’nPay.</p>
-  </main>
+<ion-content>
+  <section class="suc-wrap">
+    <form class="suc-buscador" (submit)="$event.preventDefault(); buscar(q.value)">
+      <input #q type="search" enterkeyhint="search" autocomplete="off"
+        placeholder="Busca un lugar de Honduras (ej. CEUTEC)" aria-label="Buscar un lugar en Honduras" />
+      <button type="submit" class="suc-btn" [disabled]="cargando()" aria-label="Buscar">
+        <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <button type="button" class="suc-btn suc-btn-alt" (click)="miUbicacion()" [disabled]="cargando()"
+        aria-label="Mi ubicación">
+        <ion-icon name="locate-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </form>
+
+    <div class="suc-chips">
+      @for (a of atajos; track a) {
+        <button type="button" (click)="q.value = a; buscar(a)">{{ a }}</button>
+      }
+    </div>
+
+    <div #mapa class="suc-mapa"></div>
+
+    @if (cargando()) {
+      <p class="suc-estado">Buscando…</p>
+    }
+
+    <ul class="suc-lista">
+      @for (l of resultados(); track l.id) {
+        <li [class.destacado]="l.destacado" (click)="irA(l)">
+          <div>
+            <strong>{{ l.nombre }}</strong>
+            <span>{{ l.detalle }}</span>
+          </div>
+          @if (distancia(l)) {
+            <b class="suc-dist">{{ distancia(l) }}</b>
+          }
+        </li>
+      }
+    </ul>
+  </section>
 </ion-content>

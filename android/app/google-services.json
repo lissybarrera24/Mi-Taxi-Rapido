@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "575933246937",
+    "project_id": "dm2-q4-2026",
+    "storage_bucket": "dm2-q4-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575933246937:android:d13a4e59d53ecb02c9fdc8",
+        "android_client_info": {
+          "package_name": "com.dmovil2.walletapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCl-9k2g31TEbXPyqmhyMqdPJKjDIWqU2Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

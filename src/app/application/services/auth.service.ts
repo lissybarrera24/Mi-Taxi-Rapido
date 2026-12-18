@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { SecureStorageService } from './secure-storage.service';
 
 const API_URL = 'https://ceutec-wallet-api.azurewebsites.net/api/auth';
@@ -68,7 +68,15 @@ export class AuthService {
   }
 
   async logout(): Promise<void> {
+    try { await firstValueFrom(this.http.post(`${API_URL}/logout`, null)); } catch { /* si falla, igual se cierra la sesion local */ }
     await this.storage.remove(TOKEN_KEY);
     await this.storage.remove(UID_KEY);
   }
+}
+
+export interface UpdateUserRequest {
+  name: string;
+  phoneNumber: string;
+  dni: string;
+  imageProfile: string;
 }
